@@ -1,2 +1,3 @@
-.github/CODEOWNERS @cfabric/admins
-* @cfabric/website-maintainers
+# Org admins own the whole site, its CI/CD and this file.
+# The team must keep write access to this repository, or GitHub ignores this line.
+*    @cfabric/admins
