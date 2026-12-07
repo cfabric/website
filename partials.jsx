@@ -140,6 +140,34 @@ window.GitHubIcon = function GitHubIcon({ size = 18 }) {
   );
 };
 
+// The invitation to the development environment (everything included), above the header on every page.
+// Closed once, it stays closed in that browser (localStorage).
+const DEVENV_URL = 'https://smgr.cfabric.org/devenv';
+const DEVENV_BAR_KEY = 'devenv-bar-closed';
+function DevenvBar() {
+  const [closed, setClosed] = React.useState(() => {
+    try { return localStorage.getItem(DEVENV_BAR_KEY) === '1'; } catch (e) { return false; }
+  });
+  if (closed) return null;
+  const close = () => {
+    try { localStorage.setItem(DEVENV_BAR_KEY, '1'); } catch (e) { /* private mode: closed for this page only */ }
+    setClosed(true);
+  };
+  return (
+    <div className="devenv-bar" role="region" aria-label="Development environment, everything included">
+      <div className="devenv-bar__inner">
+        <a className="devenv-bar__link" href={DEVENV_URL}>
+          <span className="devenv-bar__tag">New</span>
+          <span className="devenv-bar__long">Build a real web app with an AI agent. Everything included, in your browser.</span>
+          <span className="devenv-bar__short">Web apps with AI, all included</span>
+          <span className="devenv-bar__cta">Start building →</span>
+        </a>
+        <button type="button" className="devenv-bar__close" aria-label="Close" onClick={close}>×</button>
+      </div>
+    </div>
+  );
+}
+
 window.SiteHeader = function SiteHeader({ active = 'home' }) {
   const [open, setOpen] = React.useState(false);
   const markRef = React.useRef(null);
@@ -191,7 +219,6 @@ window.SiteHeader = function SiteHeader({ active = 'home' }) {
   }, []);
   const items = [
     { id: 'home', label: 'Home', href: SITE_ROOT + 'index.html' },
-    { id: 'try', label: 'Try', href: SITE_ROOT + 'try.html' },
     { id: 'elements', label: 'Elements', href: SITE_ROOT + 'elements.html' },
     { id: 'foundation', label: 'Foundation', href: SITE_ROOT + 'foundation.html' },
     { id: 'participate', label: 'Participate', href: SITE_ROOT + 'participate.html' },
@@ -205,6 +232,7 @@ window.SiteHeader = function SiteHeader({ active = 'home' }) {
 
   return (
     <React.Fragment>
+      <DevenvBar/>
       <header className="site-header">
         <div className="container site-header__inner">
           <a className="brand" href={SITE_ROOT + 'index.html'}>
@@ -291,7 +319,6 @@ window.SiteFooter = function SiteFooter() {
               <li><a href={SITE_ROOT + 'foundation.html'}>Foundation</a></li>
               <li><a href={SITE_ROOT + 'participate.html'}>Participate</a></li>
               <li><a href={SITE_ROOT + 'learn.html'}>Learn</a></li>
-              <li><a href={SITE_ROOT + 'try.html'}>Try</a></li>
             </ul>
           </div>
         </div>
